@@ -43,8 +43,13 @@ class AWPCP_ListingsContentRenderer {
             return awpcp_print_error( $message );
         }
 
-        if ( post_password_required( $post ) && ! $user_can_see_disabled_listing ) {
-            return get_the_password_form( $post );
+        if ( post_password_required( $post ) ) {
+            if ( ! $user_can_see_disabled_listing ) {
+                return get_the_password_form( $post );
+            }
+
+            // Core passes the password form as $content, so owners and moderators get the listing's own text.
+            $content = awpcp_neutralize_listing_content_shortcodes( $post->post_content );
         }
 
         $output = apply_filters( 'awpcp-show-listing-content-replacement', null, $content, $post );
