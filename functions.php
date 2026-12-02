@@ -3279,7 +3279,8 @@ function awpcp_get_ad_share_info( $id ) {
 
     $info['url']         = url_showad( $id );
     $info['title']       = stripslashes( $ad->post_title );
-    $info['description'] = wp_strip_all_tags( stripslashes( $ad->post_content ) );
+    // Crawlers and Facebook never send the post password cookie, so protected listings never share their content.
+    $info['description'] = empty( $ad->post_password ) ? wp_strip_all_tags( stripslashes( $ad->post_content ) ) : '';
 
     $info['description'] = str_replace( array( "\r", "\n", "\t" ), ' ', $info['description'] );
     $info['description'] = preg_replace( '/ {2,}/', ' ', $info['description'] );

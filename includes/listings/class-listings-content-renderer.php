@@ -43,6 +43,10 @@ class AWPCP_ListingsContentRenderer {
             return awpcp_print_error( $message );
         }
 
+        if ( post_password_required( $post ) && ! $user_can_see_disabled_listing ) {
+            return get_the_password_form( $post );
+        }
+
         $output = apply_filters( 'awpcp-show-listing-content-replacement', null, $content, $post );
 
         if ( ! is_null( $output ) ) {
