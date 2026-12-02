@@ -359,6 +359,37 @@ class AWPCP_ListingRenderer {
             return true;
         }
 
+        return $this->current_user_is_owner_or_moderator( $listing );
+    }
+
+    /**
+     * Whether the current user has to enter the listing's password before
+     * its content can be shown.
+     *
+     * @since x.x
+     *
+     * @param WP_Post $listing An instance of WP_Post.
+     *
+     * @return bool
+     */
+    public function current_user_needs_password( $listing ) {
+        if ( ! post_password_required( $listing ) ) {
+            return false;
+        }
+
+        return ! $this->current_user_is_owner_or_moderator( $listing );
+    }
+
+    /**
+     * Whether the current user is a moderator or the owner of the listing.
+     *
+     * @since x.x
+     *
+     * @param WP_Post $listing An instance of WP_Post.
+     *
+     * @return bool
+     */
+    private function current_user_is_owner_or_moderator( $listing ) {
         if ( awpcp_current_user_is_moderator() ) {
             return true;
         }

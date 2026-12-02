@@ -480,6 +480,10 @@ function awpcp_do_placeholder_categories( $listing, $placeholder ) {
 function awpcp_do_placeholder_details( $ad, $placeholder ) {
     static $replacements = array();
 
+    if ( awpcp()->container['ListingRenderer']->current_user_needs_password( $ad ) ) {
+        return '';
+    }
+
     if ( isset( $replacements[ $ad->ID ] ) ) {
         return $replacements[ $ad->ID ][ $placeholder ];
     }
@@ -506,6 +510,10 @@ function awpcp_do_placeholder_details( $ad, $placeholder ) {
  * @since 3.0
  */
 function awpcp_do_placeholder_excerpt( $ad, $placeholder ) {
+    if ( awpcp()->container['ListingRenderer']->current_user_needs_password( $ad ) ) {
+        return '';
+    }
+
     $word_count = get_awpcp_option( 'words-in-listing-excerpt' );
     $details    = stripslashes( $ad->post_content );
 
