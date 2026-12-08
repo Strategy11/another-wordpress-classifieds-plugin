@@ -152,7 +152,7 @@ class AWPCP_RenewAdPage extends AWPCP_Place_Ad_Page {
      * so the eligibility check is skipped. The step is not trusted here: a
      * paid transaction always continues to the payment completed or finish step.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param object $ad An instance of WP_Post.
      *
@@ -176,7 +176,7 @@ class AWPCP_RenewAdPage extends AWPCP_Place_Ad_Page {
      * Owners can't renew listings that a moderator disabled or that are
      * waiting for approval, because renewing would publish them.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param object $ad An instance of WP_Post.
      *

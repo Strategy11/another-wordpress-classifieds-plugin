@@ -15,7 +15,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     const EXPORT_ID = 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bC1dF';
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -30,7 +30,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_get_export_path_accepts_random_export_id() {
         $expected = self::UPLOADS_DIR . '/awpcp-csv-exports/' . self::EXPORT_ID . '/';
@@ -41,7 +41,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     /**
      * @dataProvider invalid_export_ids_provider
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param mixed $export_id Export ID.
      */
@@ -50,7 +50,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function invalid_export_ids_provider() {
         return [
@@ -68,7 +68,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     /**
      * @dataProvider forged_working_dirs_provider
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param mixed $workingdir Working directory sent in the export state.
      */
@@ -88,7 +88,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function forged_working_dirs_provider() {
         return [
@@ -100,7 +100,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_delete_export_removes_working_dir_and_scheduled_cleanup() {
         $workingdir    = self::UPLOADS_DIR . '/awpcp-csv-exports/' . self::EXPORT_ID . '/';
@@ -116,7 +116,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_delete_export_ignores_invalid_export_ids() {
         $wp_filesystem = Mockery::mock( 'WP_Filesystem_Direct' );
@@ -130,7 +130,7 @@ class AWPCP_CSVExporterTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_get_file_url_points_to_download_handler() {
         $reflection = new ReflectionClass( 'AWPCP_CSVExporter' );

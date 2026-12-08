@@ -144,7 +144,7 @@ class AWPCP_PaymentsAPI {
      * Removes the credits of a credit plan purchase whose payment failed or
      * was reversed after the credits were added.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param AWPCP_Payment_Transaction $transaction The payment transaction.
      */

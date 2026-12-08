@@ -20,7 +20,7 @@ class AWPCP_WP_Members_Login_Form_Implementation {
      * The URL usually comes from the current request, so it must not be able
      * to close the attribute or the shortcode tag, or to open a new shortcode.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $redirect The URL to redirect to after login.
      *

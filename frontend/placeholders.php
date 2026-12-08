@@ -319,7 +319,7 @@ function awpcp_neutralize_shortcodes( $text ) {
 /**
  * Whether shortcodes in user-submitted listing content are allowed to run.
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @return bool
  */
@@ -340,7 +340,7 @@ function awpcp_listing_content_shortcodes_enabled() {
  * escaped [[tag]] get their brackets turned into HTML entities. Other brackets,
  * for example in inline scripts, are kept as they are.
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @param string $content Raw listing content.
  *
@@ -365,7 +365,7 @@ function awpcp_neutralize_listing_content_shortcodes( $content ) {
 /**
  * Callback for preg_replace_callback() that neutralizes one shortcode match.
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @param array $matches Shortcode regex matches.
  *

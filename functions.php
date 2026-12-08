@@ -96,7 +96,7 @@ function awpcp_query_vars($query_vars) {
 /**
  * Whether the listing exists and the current user can view it.
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @param int $listing_id The ID of the listing.
  *

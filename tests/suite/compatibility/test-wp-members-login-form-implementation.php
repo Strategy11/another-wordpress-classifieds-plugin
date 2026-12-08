@@ -11,7 +11,7 @@ use Brain\Monkey\Functions;
 class AWPCP_WP_Members_Login_Form_ImplementationTest extends AWPCP_UnitTestCase {
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_render_does_not_let_the_redirect_url_inject_shortcodes() {
         $shortcode = null;

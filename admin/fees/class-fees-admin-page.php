@@ -157,7 +157,7 @@ class AWPCP_AdminFees extends AWPCP_AdminPageWithTable {
     /**
      * Returns the nonce action used to protect the delete link of a fee.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param int $fee_id The ID of the fee.
      *

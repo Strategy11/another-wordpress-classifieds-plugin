@@ -11,7 +11,7 @@ use Brain\Monkey\Functions;
 class AWPCP_RenewListingActionTest extends AWPCP_UnitTestCase {
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider listings
      *
@@ -35,7 +35,7 @@ class AWPCP_RenewListingActionTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function listings() {
         return array(

@@ -207,7 +207,7 @@ class AWPCP_PayPalStandardPaymentGateway extends AWPCP_PaymentGateway {
     /**
      * Whether the PayPal payment status means the payment failed or was taken back.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $payment_status The payment_status sent by PayPal.
      *
@@ -231,7 +231,7 @@ class AWPCP_PayPalStandardPaymentGateway extends AWPCP_PaymentGateway {
     /**
      * Whether the amount and currency PayPal received match the transaction total.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param AWPCP_Payment_Transaction $transaction The payment transaction.
      *
@@ -391,7 +391,7 @@ class AWPCP_PayPalStandardPaymentGateway extends AWPCP_PaymentGateway {
      * and Completed to Failed. Refund notifications are not applied, so
      * refunds keep being handled by the site administrator.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param AWPCP_Payment_Transaction $transaction The payment transaction.
      */
@@ -432,7 +432,7 @@ class AWPCP_PayPalStandardPaymentGateway extends AWPCP_PaymentGateway {
     /**
      * Whether the posted IPN is about the payment that was already verified for the transaction.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param AWPCP_Payment_Transaction $transaction     The payment transaction.
      * @param string                    $original_txn_id The PayPal transaction ID of the verified payment.
@@ -454,7 +454,7 @@ class AWPCP_PayPalStandardPaymentGateway extends AWPCP_PaymentGateway {
     /**
      * Whether a follow-up IPN may change the payment status from one value to the other.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $previous_status The payment status before the notification.
      * @param string $new_status      The payment status after the notification.

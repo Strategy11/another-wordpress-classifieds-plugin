@@ -31,7 +31,7 @@ class AWPCP_ListingStartDateAuthorizationTest extends AWPCP_UnitTestCase {
     public $request;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -68,7 +68,7 @@ class AWPCP_ListingStartDateAuthorizationTest extends AWPCP_UnitTestCase {
     /**
      * The request claims a create/save, but the listing is already running.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider running_listing_statuses
      *
@@ -84,7 +84,7 @@ class AWPCP_ListingStartDateAuthorizationTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function running_listing_statuses() {
         return array(
@@ -95,7 +95,7 @@ class AWPCP_ListingStartDateAuthorizationTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider submit_flow_statuses
      *
@@ -111,7 +111,7 @@ class AWPCP_ListingStartDateAuthorizationTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function submit_flow_statuses() {
         return array(
@@ -121,7 +121,7 @@ class AWPCP_ListingStartDateAuthorizationTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function get_test_subject() {
         return new AWPCP_ListingAuthorization(

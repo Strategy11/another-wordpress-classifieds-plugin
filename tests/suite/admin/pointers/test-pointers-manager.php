@@ -16,7 +16,7 @@ class AWPCP_PointersManagerTest extends AWPCP_UnitTestCase {
     private $drip_autoresponder;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -27,7 +27,7 @@ class AWPCP_PointersManagerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_register_pointers_skips_drip_pointer_for_non_administrators() {
         $this->login_as_subscriber();
@@ -38,7 +38,7 @@ class AWPCP_PointersManagerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_register_pointers_adds_drip_pointer_for_administrators() {
         $this->login_as_administrator();
@@ -49,7 +49,7 @@ class AWPCP_PointersManagerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function get_test_subject() {
         $settings = Mockery::mock( 'AWPCP_Settings_API' );

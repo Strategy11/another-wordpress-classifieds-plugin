@@ -13,7 +13,7 @@ class AWPCP_DebugAdminPageTest extends AWPCP_UnitTestCase {
     /**
      * @dataProvider secret_settings_provider
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $setting_id   Setting ID.
      * @param string $setting_type Setting type.
@@ -37,7 +37,7 @@ class AWPCP_DebugAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function secret_settings_provider() {
         return [
@@ -53,7 +53,7 @@ class AWPCP_DebugAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param array $registered_settings Settings returned by the settings manager.
      *

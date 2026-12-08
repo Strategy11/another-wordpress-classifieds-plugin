@@ -47,7 +47,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     public $is_moderator = false;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -90,7 +90,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     /**
      * Any non-empty step used to skip the eligibility check.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider steps
      *
@@ -109,7 +109,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function steps() {
         return array(
@@ -121,7 +121,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_paid_transaction_for_another_listing_does_not_skip_eligibility_check() {
         $this->given_listing( 'running' );
@@ -136,7 +136,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_unpaid_transaction_for_this_listing_does_not_skip_eligibility_check() {
         $this->given_listing( 'running' );
@@ -153,7 +153,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     /**
      * Returning from checkout after the listing was renewed, with or without step.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider paid_states
      *
@@ -173,7 +173,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function paid_states() {
         return array(
@@ -183,7 +183,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider moderated_listings
      *
@@ -199,7 +199,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider moderated_listings
      *
@@ -217,7 +217,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function moderated_listings() {
         return array(
@@ -227,7 +227,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_owner_can_renew_expired_listing() {
         $this->given_listing( 'expired' );
@@ -242,7 +242,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $state One of running, expired, disabled or pending.
      */
@@ -254,7 +254,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param object|null $transaction The transaction in the request.
      */
@@ -263,7 +263,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param int    $listing_id ID of the listing the transaction renews.
      * @param string $state      One of checkout, payment-completed or completed.
@@ -281,7 +281,7 @@ class AWPCP_RenewListingPageEligibilityTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function dispatch() {
         $template_renderer = Mockery::mock( 'AWPCP_Template_Renderer' );

@@ -141,7 +141,7 @@ class AWPCP_TestListingPaymentTransactionHandler extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_listing_is_disabled_once_when_its_payment_fails_later() {
         Phake::when( $this->transaction )->is_completed()->thenReturn( true );
@@ -168,7 +168,7 @@ class AWPCP_TestListingPaymentTransactionHandler extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_completed_follow_up_updates_payment_status_of_pending_listing() {
         $this->transaction->payment_status = AWPCP_Payment_Transaction::PAYMENT_STATUS_COMPLETED;

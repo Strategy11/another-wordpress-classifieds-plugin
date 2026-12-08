@@ -113,7 +113,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_verified_payment_in_another_currency_is_invalid() {
         $_POST = $this->get_ipn_data( array( 'mc_currency' => 'JPY' ) );
@@ -129,7 +129,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_denied_ipn_marks_verified_pending_payment_as_failed() {
         $_POST = $this->get_ipn_data( array( 'payment_status' => 'Denied' ) );
@@ -146,7 +146,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_completed_ipn_marks_verified_pending_payment_as_completed() {
         $_POST = $this->get_ipn_data( array( 'payment_status' => 'Completed' ) );
@@ -162,7 +162,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_reversal_ipn_marks_verified_completed_payment_as_failed() {
         $_POST = $this->get_ipn_data(
@@ -187,7 +187,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_ipn_for_another_payment_does_not_change_verified_payment() {
         $_POST = $this->get_ipn_data(
@@ -208,7 +208,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_replayed_ipn_does_not_restore_failed_payment() {
         $_POST = $this->get_ipn_data( array( 'payment_status' => 'Completed' ) );
@@ -223,7 +223,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_unverified_ipn_does_not_change_verified_payment() {
         $_POST = $this->get_ipn_data( array( 'payment_status' => 'Denied' ) );
@@ -242,7 +242,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param array $overrides IPN fields to change.
      *
@@ -264,7 +264,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param AWPCP_Request $request The request mock.
      *
@@ -283,7 +283,7 @@ class PayPalStandardTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $payment_status The payment status of the verified payment.
      *

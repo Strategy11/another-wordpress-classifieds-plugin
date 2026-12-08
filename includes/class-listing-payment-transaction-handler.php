@@ -128,7 +128,7 @@ class AWPCP_ListingPaymentTransactionHandler {
     /**
      * Disables a listing that was enabled by a payment that later failed or was reversed.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param WP_Post                   $listing     The listing paid by the transaction.
      * @param AWPCP_Payment_Transaction $transaction The payment transaction.

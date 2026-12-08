@@ -190,7 +190,7 @@ class AWPCP_2CheckoutPaymentGateway extends AWPCP_PaymentGateway {
      * signed return could otherwise complete any transaction with the same
      * total. The first transaction that claims an order number keeps it.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string                    $order_number The 2Checkout order number.
      * @param AWPCP_Payment_Transaction $transaction  The payment transaction.

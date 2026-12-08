@@ -11,7 +11,7 @@ use Brain\Monkey\Functions;
 class AWPCP_PaymentsAPICreditsRevertTest extends AWPCP_UnitTestCase {
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_credits_are_removed_once_when_purchase_payment_fails() {
         $transaction = $this->create_transaction( AWPCP_Payment_Transaction::PAYMENT_STATUS_FAILED );
@@ -27,7 +27,7 @@ class AWPCP_PaymentsAPICreditsRevertTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_credits_are_kept_when_payment_did_not_fail() {
         $transaction = $this->create_transaction( AWPCP_Payment_Transaction::PAYMENT_STATUS_COMPLETED );
@@ -41,7 +41,7 @@ class AWPCP_PaymentsAPICreditsRevertTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_credits_are_kept_when_purchase_was_never_processed() {
         $transaction = $this->create_transaction( AWPCP_Payment_Transaction::PAYMENT_STATUS_FAILED );
@@ -54,7 +54,7 @@ class AWPCP_PaymentsAPICreditsRevertTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param int $balance The user's current account balance.
      *
@@ -73,7 +73,7 @@ class AWPCP_PaymentsAPICreditsRevertTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $payment_status The transaction payment status.
      *

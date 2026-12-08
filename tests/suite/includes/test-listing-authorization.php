@@ -199,7 +199,7 @@ class AWPCP_TestListingAuthorization extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_is_current_user_allowed_to_edit_listing_start_date_in_the_past_while_listing_is_being_submitted() {
         $this->roles_and_capabilities->shouldReceive( 'current_user_is_moderator' )->andReturn( false );

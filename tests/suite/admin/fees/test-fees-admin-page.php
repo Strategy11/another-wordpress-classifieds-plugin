@@ -16,7 +16,7 @@ class AWPCP_AdminFeesTest extends AWPCP_UnitTestCase {
     private $deleted_fees = array();
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -57,7 +57,7 @@ class AWPCP_AdminFeesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_delete_refuses_requests_without_a_valid_nonce() {
         Functions\expect( 'wp_verify_nonce' )->once()->with( 'nonce', 'awpcp-delete-fee-7' )->andReturn( false );
@@ -68,7 +68,7 @@ class AWPCP_AdminFeesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_delete_removes_the_fee_with_a_valid_nonce() {
         Functions\expect( 'wp_verify_nonce' )->once()->with( 'nonce', 'awpcp-delete-fee-7' )->andReturn( 1 );
@@ -79,7 +79,7 @@ class AWPCP_AdminFeesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function get_test_subject() {
         return ( new ReflectionClass( 'AWPCP_AdminFees' ) )->newInstanceWithoutConstructor();
