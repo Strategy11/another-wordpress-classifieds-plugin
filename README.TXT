@@ -212,10 +212,7 @@ Yes it is. However, you cannot "network-activate" the plugin (as this will share
 * Enhancement: Show listing text to owners and moderators of password-protected listings
 * Enhancement: Show the password form for password-protected listings
 * Enhancement: Hide the Renew button on disabled or pending listings for owners
-* Enhancement: CSV exports now served through admin download
 * Fix: Completed status now saved when a pending payment clears later
-* Fix: PayPal and 2Checkout payment processing improvements
-* Fix: Nested shortcodes in listing details properly handled to prevent display issues
 
 = 4.4.11 =
 * Enhancement: Show the date listings are sorted by in the default listings layout
