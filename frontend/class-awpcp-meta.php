@@ -31,7 +31,7 @@ class AWPCP_Meta {
     public $doin_description_meta_tag = false;
 
     /**
-     * @since x.x Added the `$listing_renderer` parameter.
+     * @since 4.4.12 Added the `$listing_renderer` parameter.
      */
     public function __construct( $listings_collection, $categories_collection, $title_builder, $meta_tags_genertor, $query, $request, $listing_renderer = null ) {
         $this->listing_renderer      = $listing_renderer ? $listing_renderer : awpcp_listing_renderer();

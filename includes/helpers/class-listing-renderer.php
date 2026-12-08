@@ -348,7 +348,7 @@ class AWPCP_ListingRenderer {
      * haven't expired are visible to everyone, other listings only to their
      * owner and moderators.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param WP_Post $listing An instance of WP_Post.
      *
@@ -366,7 +366,7 @@ class AWPCP_ListingRenderer {
      * Whether the current user has to enter the listing's password before
      * its content can be shown.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param WP_Post $listing An instance of WP_Post.
      *
@@ -383,7 +383,7 @@ class AWPCP_ListingRenderer {
     /**
      * Whether the current user is a moderator or the owner of the listing.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param WP_Post $listing An instance of WP_Post.
      *

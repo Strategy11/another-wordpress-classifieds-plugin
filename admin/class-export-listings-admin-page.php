@@ -79,7 +79,7 @@ class AWPCP_ExportListingsAdminPage {
     /**
      * Streams a finished export to an administrator and removes it from the server.
      *
-     * @since x.x
+     * @since 4.4.12
      */
     public function download() {
         check_ajax_referer( 'awpcp-csv-export-download' );
@@ -105,14 +105,14 @@ class AWPCP_ExportListingsAdminPage {
     /**
      * Stops the request once the file has been sent.
      *
-     * @since x.x
+     * @since 4.4.12
      */
     protected function end_request() {
         exit;
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $file_path Path to the file to send.
      */

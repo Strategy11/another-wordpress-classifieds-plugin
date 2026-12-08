@@ -84,7 +84,7 @@ function awpcp_string_with_names( $names ) {
  * The number of passes is capped; anything still nested after that is
  * neutralized instead.
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @param string $text Text to clean.
  *

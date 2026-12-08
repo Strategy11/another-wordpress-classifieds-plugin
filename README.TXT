@@ -5,7 +5,7 @@ Tags: listings, classified ads, classified, classifieds, directory plugin, class
 Requires at least: 6.2
 Requires PHP: 5.6
 Tested up to: 7.1
-Stable tag: 4.4.11
+Stable tag: 4.4.12
 License: GPLv2 or later
 
 Create a classified listings directory, from auto listings to yard sales with AWP Classifieds plugin.
@@ -208,6 +208,12 @@ Yes it can. Our Classifieds directory plugin comes with many user-provided trans
 Yes it is. However, you cannot "network-activate" the plugin (as this will share the database). Activate it on only the subsites on which you need a directory. This can be done under Plugins->Add New as the Administrator user. Do not "network activate" AWPCP as the "super admin".
 
 == Changelog ==
+= 4.4.12 =
+* Enhancement: Show listing text to owners and moderators of password-protected listings
+* Enhancement: Show the password form for password-protected listings
+* Enhancement: Hide the Renew button on disabled or pending listings for owners
+* Fix: Completed status now saved when a pending payment clears later
+
 = 4.4.11 =
 * Enhancement: Show the date listings are sorted by in the default listings layout
 * Fix: Show step errors on GET requests instead of a fatal error
@@ -273,8 +279,5 @@ Yes it is. However, you cannot "network-activate" the plugin (as this will share
 
 = 4.4.2 =
 * Fix: Error when running WP CRON for certain events
-
-= 4.4.1 =
-* Fix: Activation issue
 
 <a href="https://awpcp.com/plugins/awp-classifieds/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion">See changelog for all versions</a>

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Whether the current user can see all valid listings of the given user,
  * including the ones that aren't public. Only the owner and moderators can.
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @param int $user_id The ID of the listings owner.
  *

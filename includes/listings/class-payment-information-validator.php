@@ -90,7 +90,7 @@ class AWPCP_PaymentInformationValidator {
      * payment term allows. The browser enforces the same limit, but the
      * request can be modified.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param array  $data         Listing data.
      * @param object $payment_term The selected payment term.
@@ -184,7 +184,7 @@ class AWPCP_PaymentInformationValidator {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param array $data Listing data.
      *

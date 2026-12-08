@@ -68,7 +68,7 @@ class AWPCP_Loop_Integration {
      * of the Show Listing page when the current user is not allowed to view
      * the listing.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string      $title The title of the post.
      * @param int|WP_Post $post  The post ID or object being processed.

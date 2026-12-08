@@ -191,7 +191,7 @@ class AWPCP_ListingAuthorization {
      * published yet. A start date in the past can only be changed then, so
      * owners can't move the start date of a running listing to extend it.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param object $listing An instance of WP_Post.
      *

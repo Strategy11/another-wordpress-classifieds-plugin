@@ -23,7 +23,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     private $export_dir;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -51,7 +51,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function tearDown(): void {
         $this->get_filesystem()->rmdir( $this->uploads_dir, true );
@@ -60,7 +60,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_download_with_invalid_nonce_dies_before_reading_the_file() {
         $this->create_export_file();
@@ -83,7 +83,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_download_by_non_admin_is_forbidden_and_keeps_the_export() {
         $this->create_export_file();
@@ -98,7 +98,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_download_with_malformed_export_id_is_not_found() {
         $this->create_export_file();
@@ -113,7 +113,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_download_of_export_without_file_is_not_found() {
         $this->accept_nonce();
@@ -126,7 +126,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_download_sends_the_file_and_deletes_the_export() {
         $this->create_export_file();
@@ -143,7 +143,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $export_id Export ID sent in the request.
      * @param bool   $is_admin  Whether the current user is an administrator.
@@ -154,7 +154,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function accept_nonce() {
         Functions\expect( 'check_ajax_referer' )
@@ -164,14 +164,14 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function create_export_file() {
         file_put_contents( $this->export_dir . '/export.csv', "id,title\n1,Bike\n" );
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param AWPCP_ExportListingsAdminPage $page          The page under test.
      * @param int                           $response_code Expected HTTP status code.
@@ -192,7 +192,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     /**
      * Returns the admin page with file streaming and exit replaced by recorders.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @return AWPCP_ExportListingsAdminPage
      */
@@ -216,7 +216,7 @@ class AWPCP_ExportListingsAdminPageTest extends AWPCP_UnitTestCase {
     /**
      * Returns the subset of WP_Filesystem the exporter uses, backed by the real disk.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @return object
      */

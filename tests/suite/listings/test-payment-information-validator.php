@@ -27,7 +27,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     public $roles;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -51,7 +51,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_rejects_more_categories_than_the_default_limit() {
         $errors = $this->get_test_subject()->get_validation_errors( $this->get_data( array( 2, 3 ) ) );
@@ -60,7 +60,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @dataProvider allowed_selections
      *
@@ -76,7 +76,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function allowed_selections() {
         return array(
@@ -88,7 +88,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_rejects_more_categories_than_a_payment_term_limit_of_two() {
         Filters\expectApplied( 'awpcp-number-of-categories-allowed-in-post-listing-order-step' )->andReturn( 2 );
@@ -99,7 +99,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_keeps_the_required_categories_error() {
         $errors = $this->get_test_subject()->get_validation_errors( $this->get_data( array() ) );
@@ -108,7 +108,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param array $categories Selected category IDs.
      */
@@ -128,7 +128,7 @@ class AWPCP_PaymentInformationValidatorTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function get_test_subject() {
         return new AWPCP_PaymentInformationValidator(

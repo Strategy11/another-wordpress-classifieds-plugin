@@ -26,7 +26,7 @@ class AWPCP_RenewListingAction extends AWPCP_ListingAction {
      * The renew page refuses owner renewals of listings that a moderator
      * disabled or that are waiting for approval, so the button is hidden too.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param object                $listing          An instance of WP_Post.
      * @param AWPCP_ListingRenderer $listing_renderer The listing renderer.

@@ -18,7 +18,7 @@ class AWPCP_ListingsViewCounter extends AWPCP_AjaxHandler {
     private $listing_renderer;
 
     /**
-     * @since x.x Added the `$listings_collection` and `$listing_renderer` parameters.
+     * @since 4.4.12 Added the `$listings_collection` and `$listing_renderer` parameters.
      */
     public function __construct( $response, $request, $listings_login, $listings_collection = null, $listing_renderer = null ) {
         parent::__construct( $response );
@@ -49,7 +49,7 @@ class AWPCP_ListingsViewCounter extends AWPCP_AjaxHandler {
     /**
      * Get the listing only if it exists and the current user can view it.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param int $listing_id The ID of the listing.
      *

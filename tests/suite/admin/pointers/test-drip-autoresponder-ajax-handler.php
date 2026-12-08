@@ -21,7 +21,7 @@ class AWPCP_DripAutoresponderAjaxHandlerTest extends AWPCP_UnitTestCase {
     private $request;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -41,7 +41,7 @@ class AWPCP_DripAutoresponderAjaxHandlerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_ajax_refuses_users_who_cannot_manage_awpcp() {
         $this->login_as_subscriber();
@@ -55,7 +55,7 @@ class AWPCP_DripAutoresponderAjaxHandlerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_ajax_refuses_requests_with_an_invalid_nonce() {
         $this->login_as_administrator();
@@ -69,7 +69,7 @@ class AWPCP_DripAutoresponderAjaxHandlerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_ajax_lets_administrators_dismiss_the_autoresponder() {
         $this->login_as_administrator();
@@ -85,7 +85,7 @@ class AWPCP_DripAutoresponderAjaxHandlerTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function get_test_subject() {
         return new AWPCP_DripAutoresponderAjaxHandler( $this->settings, $this->request, null );

@@ -16,7 +16,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     private $previous_wpdb;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -25,7 +25,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function tearDown(): void {
         $GLOBALS['wpdb'] = $this->previous_wpdb;
@@ -34,7 +34,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_first_transaction_claims_order_number() {
         $this->mock_wpdb( 1, null );
@@ -43,7 +43,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_reloading_the_return_keeps_the_order_for_the_same_transaction() {
         $this->mock_wpdb( 0, 'transaction-a' );
@@ -52,7 +52,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_order_claimed_by_another_transaction_is_rejected() {
         $this->mock_wpdb( 0, 'transaction-a' );
@@ -61,7 +61,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_database_error_rejects_the_claim() {
         $this->mock_wpdb( false, null );
@@ -70,7 +70,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_empty_order_number_is_rejected_in_live_mode() {
         Functions\when( 'get_awpcp_option' )->justReturn( 0 );
@@ -79,7 +79,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param int|false   $insert_result Rows inserted by INSERT IGNORE, or false on error.
      * @param string|null $owner         Transaction ID stored for the order number.
@@ -100,7 +100,7 @@ class AWPCP_2CheckoutPaymentGatewayTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @param string $order_number   The 2Checkout order number.
      * @param string $transaction_id The transaction ID.

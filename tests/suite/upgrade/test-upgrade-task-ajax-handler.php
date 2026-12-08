@@ -16,7 +16,7 @@ class AWPCP_Test_Upgrade_Task_Ajax_Handler extends AWPCP_UnitTestCase {
     private $task_controller;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -31,7 +31,7 @@ class AWPCP_Test_Upgrade_Task_Ajax_Handler extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @return array
      */
@@ -45,7 +45,7 @@ class AWPCP_Test_Upgrade_Task_Ajax_Handler extends AWPCP_UnitTestCase {
     /**
      * @dataProvider unauthorized_request_provider
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @param bool $is_moderator Whether the current user is a moderator.
      * @param bool $valid_nonce  Whether the request nonce is valid.
@@ -63,7 +63,7 @@ class AWPCP_Test_Upgrade_Task_Ajax_Handler extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_ajax_runs_task_for_moderator_with_valid_nonce() {
         Functions\when( 'awpcp_current_user_is_moderator' )->justReturn( true );
@@ -84,7 +84,7 @@ class AWPCP_Test_Upgrade_Task_Ajax_Handler extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      *
      * @return Mockery\MockInterface
      */

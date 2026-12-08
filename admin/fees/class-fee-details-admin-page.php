@@ -152,7 +152,7 @@ class AWPCP_Fee_Details_Admin_Page {
     /**
      * Checks the nonce sent with the fee details form.
      *
-     * @since x.x
+     * @since 4.4.12
      *
      * @return bool
      */

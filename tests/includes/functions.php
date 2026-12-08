@@ -56,7 +56,7 @@ function awpcp_tests_create_attachment( $args = array() ) {
  *
  * Call it from a test that extends AWPCP_UnitTestCase (Brain Monkey must be set up).
  *
- * @since x.x
+ * @since 4.4.12
  *
  * @param string[] $tags Shortcode tags to register.
  */

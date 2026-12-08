@@ -31,7 +31,7 @@ class AWPCP_Fee_Details_Admin_PageTest extends AWPCP_UnitTestCase {
     private $html_renderer;
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function setUp(): void {
         parent::setUp();
@@ -61,7 +61,7 @@ class AWPCP_Fee_Details_Admin_PageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_saving_a_fee_without_a_valid_nonce_does_not_update_it() {
         Functions\expect( 'wp_verify_nonce' )->once()->with( 'nonce', 'awpcp-fee-details' )->andReturn( false );
@@ -73,7 +73,7 @@ class AWPCP_Fee_Details_Admin_PageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     public function test_saving_a_fee_with_a_valid_nonce_updates_it() {
         Functions\expect( 'wp_verify_nonce' )->once()->with( 'nonce', 'awpcp-fee-details' )->andReturn( 1 );
@@ -85,7 +85,7 @@ class AWPCP_Fee_Details_Admin_PageTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.12
      */
     private function get_test_subject() {
         return new AWPCP_Fee_Details_Admin_Page( $this->fee_details_form, $this->fees, $this->html_renderer, null );

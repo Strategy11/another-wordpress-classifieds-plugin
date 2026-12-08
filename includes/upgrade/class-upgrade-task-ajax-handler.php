@@ -25,7 +25,7 @@ class AWPCP_Upgrade_Task_Ajax_Handler extends AWPCP_AjaxHandler {
      * and the request nonce.
      *
      * @since 4.0.0
-     * @since x.x Requires the moderator capability and a valid nonce.
+     * @since 4.4.12 Requires the moderator capability and a valid nonce.
      */
     public function ajax() {
         if ( ! awpcp_current_user_is_moderator() || ! check_ajax_referer( 'awpcp-upgrade-task', 'nonce', false ) ) {
