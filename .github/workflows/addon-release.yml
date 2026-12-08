@@ -58,6 +58,9 @@ on:
       GH_TOKEN:
         description: 'Token with contents/pull-requests write on the add-on. Falls back to GITHUB_TOKEN.'
         required: false
+      ANTHROPIC_API_KEY:
+        description: 'Used to write the README changelog entry. Without it a placeholder entry is added.'
+        required: false
 
 env:
   ADDON_DIR: ${{ github.event.repository.name }}
@@ -137,6 +140,125 @@ jobs:
         working-directory: ${{ env.CORE_DIR }}
         run: pnpm exec grunt prepare:${{ inputs.module }}:${{ inputs.version }}
 
+      - name: Find last release
+        id: last-release
+        working-directory: ${{ env.ADDON_DIR }}
+        run: |
+          # Older releases were not always tagged, so fall back to the newest
+          # "Release x" / "Prepare ... for release x" commit when it is newer.
+          BASE="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          RELEASE_COMMIT="$(git log -1 --no-merges --format=%H -E -i \
+            --grep='^(Release [0-9]|Prepare .*release [0-9])' || true)"
+          if [ -n "$RELEASE_COMMIT" ] && { [ -z "$BASE" ] || git merge-base --is-ancestor "$BASE" "$RELEASE_COMMIT"; }; then
+            BASE="$RELEASE_COMMIT"
+          fi
+          echo "ref=${BASE}" >> "$GITHUB_OUTPUT"
+          if [ -n "$BASE" ]; then
+            echo "label=$(git describe --tags --exact-match "$BASE" 2>/dev/null || git log -1 --format='%h (%s)' "$BASE")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Find README changelog
+        id: readme
+        working-directory: ${{ env.ADDON_DIR }}
+        run: |
+          README="$(find . -maxdepth 1 -type f -iname 'readme.txt' -print -quit | sed 's|^\./||')"
+          if [ -n "$README" ] && grep -q '^== Changelog ==' "$README"; then
+            echo "path=${README}" >> "$GITHUB_OUTPUT"
+          else
+            echo "No README with a '== Changelog ==' section; skipping changelog."
+          fi
+
+      - name: Collect changelog context
+        if: steps.readme.outputs.path != ''
+        working-directory: ${{ env.ADDON_DIR }}
+        env:
+          BASE: ${{ steps.last-release.outputs.ref }}
+        run: |
+          {
+            if [ -n "$BASE" ]; then
+              echo "== Commits since the last release =="
+              git log --no-merges --pretty=format:'%s' "${BASE}..HEAD"
+              echo
+              echo
+              echo "== Changed files =="
+              git diff --stat "${BASE}..HEAD"
+            else
+              echo "No previous release found."
+              echo
+              echo "== Last 30 commits =="
+              git log --no-merges --pretty=format:'%s' -30
+            fi
+          } > "$RUNNER_TEMP/changelog-context.txt"
+
+      - name: Install Claude Code
+        if: steps.readme.outputs.path != ''
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Generate changelog via Claude Code
+        if: steps.readme.outputs.path != ''
+        continue-on-error: true
+        working-directory: ${{ env.ADDON_DIR }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          VERSION: ${{ inputs.version }}
+          README: ${{ steps.readme.outputs.path }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY is not set; a placeholder changelog entry will be added."
+            exit 0
+          fi
+          PROMPT="$(cat <<EOF
+          You are writing a changelog entry for release ${VERSION} of a WordPress plugin add-on.
+
+          Changes since the previous release:
+          $(cat "$RUNNER_TEMP/changelog-context.txt")
+
+          Read ${README}, then insert a new entry for ${VERSION} directly below the "== Changelog ==" line.
+
+          Rules:
+          - Keep every existing entry. Do not remove or rewrite older entries.
+          - Heading line: = ${VERSION} = (match the indentation the existing entry headings use).
+          - One line per change, each starting with "* New: ", "* Enhancement: " or "* Fix: ", written as a concise user-facing description.
+          - Group related changes into a single line.
+          - Skip merge commits, CI/tooling, release/version-bump commits, coding-standard fixes, translations and other non-user-facing changes.
+          - Omit security-related fixes entirely (auth bypasses, XSS, CSRF, privilege escalation, sanitization/escaping hardening, CVEs). Do not add vague placeholders such as "Security improvements". If a change mixes security and non-security work, include only the non-security part.
+          - If nothing user-facing remains, write a single line: * Enhancement: Various improvements and fixes.
+          - Leave one empty line between the new entry and the next one.
+
+          Only edit ${README}. Do not touch any other file. Finish in as few turns as possible.
+          EOF
+          )"
+          claude -p "$PROMPT" \
+            --model claude-haiku-5-5 \
+            --max-turns 10 \
+            --allowedTools "Read,Edit"
+
+      - name: Ensure changelog entry exists
+        if: steps.readme.outputs.path != ''
+        working-directory: ${{ env.ADDON_DIR }}
+        env:
+          VERSION: ${{ inputs.version }}
+          README: ${{ steps.readme.outputs.path }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          version = os.environ["VERSION"]
+          path = Path(os.environ["README"])
+          text = path.read_text()
+
+          if re.search(rf"^\s*= {re.escape(version)} =\s*$", text, re.MULTILINE):
+              print(f"Changelog entry for {version} present.")
+              raise SystemExit(0)
+
+          print("No changelog entry was written. Inserting a placeholder.")
+          marker = "== Changelog ==\n"
+          entry = f"= {version} =\n* Enhancement: Various improvements and fixes.\n\n"
+          path.write_text(text.replace(marker, marker + entry, 1))
+          PY
+
       - name: Commit and push
         working-directory: ${{ env.ADDON_DIR }}
         env:
@@ -158,8 +280,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
           VERSION: ${{ inputs.version }}
           BASE: ${{ inputs.base-branch }}
+          LAST_RELEASE: ${{ steps.last-release.outputs.ref }}
+          LAST_RELEASE_LABEL: ${{ steps.last-release.outputs.label }}
         run: |
-          LAST_TAG="$(git describe --tags --abbrev=0 "origin/${BASE}" 2>/dev/null || true)"
           {
             echo "## Release ${VERSION}"
             echo
@@ -168,10 +291,11 @@ jobs:
             echo "- \`@since x.x\` / \`@deprecated x.x\` replaced"
             echo "- Assets rebuilt (if the module registers concat/less)"
             echo "- POT regenerated, PO files merged, MO files compiled"
+            echo "- README changelog entry added (when the README has a \`== Changelog ==\` section)"
             echo
-            if [ -n "$LAST_TAG" ]; then
-              echo "### Changes since ${LAST_TAG}"
-              git log --no-merges --pretty=format:'- %s' "${LAST_TAG}..origin/${BASE}"
+            if [ -n "$LAST_RELEASE" ]; then
+              echo "### Changes since ${LAST_RELEASE_LABEL}"
+              git log --no-merges --pretty=format:'- %s' "${LAST_RELEASE}..origin/${BASE}"
               echo
             fi
             echo
