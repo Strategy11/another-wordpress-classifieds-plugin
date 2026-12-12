@@ -322,6 +322,11 @@ class AWPCP_PaymentsAPI {
         // Paid listings can't be bought with credits while the Credit System is off.
         $credits_unavailable = $this->payments_enabled() && ! $this->credit_system_enabled();
 
+        // Disabling Require Registration turns the Credit System off but keeps a credits-only setting.
+        if ( $credits_unavailable && 'credits' === $payment_type ) {
+            $payment_type = AWPCP_Payment_Transaction::PAYMENT_TYPE_MONEY;
+        }
+
         $payment_types = array();
         if ( 'money' === $payment_type || 'both' === $payment_type ) {
             $payment_types[] = AWPCP_Payment_Transaction::PAYMENT_TYPE_MONEY;
