@@ -137,8 +137,10 @@ class AWPCP_Store_Media_As_Attachments_Upgrade_Task_Handler implements AWPCP_Upg
 
         // Add attachment, but don't create intermediate image sizes.
         add_filter( 'intermediate_image_sizes_advanced', '__return_empty_array', 20181224 );
+        add_filter( 'wp_read_image_metadata', array( AWPCP_Listing_Attachment_Creator::class, 'discard_image_text_metadata' ) );
         $attachment_id = $this->wordpress->handle_media_sideload( $file_array, $parent_listing_id, $description );
         remove_filter( 'intermediate_image_sizes_advanced', '__return_empty_array', 20181224 );
+        remove_filter( 'wp_read_image_metadata', array( AWPCP_Listing_Attachment_Creator::class, 'discard_image_text_metadata' ) );
 
         if ( file_exists( $tmp_name ) ) {
             wp_delete_file( $tmp_name );
