@@ -11,7 +11,7 @@ use Brain\Monkey\Functions;
 class AWPCP_Store_Media_As_Attachments_Image_Metadata_Test extends AWPCP_UnitTestCase {
 
     /**
-     * @since x.x
+     * @since 4.4.13
      */
     public function test_process_item_discards_image_text_metadata_only_during_sideload() {
         $callback       = array( AWPCP_Listing_Attachment_Creator::class, 'discard_image_text_metadata' );

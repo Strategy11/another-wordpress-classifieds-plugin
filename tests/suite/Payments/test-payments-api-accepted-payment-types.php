@@ -11,7 +11,7 @@ use Brain\Monkey\Functions;
 class AWPCP_PaymentsAPIAcceptedPaymentTypesTest extends AWPCP_UnitTestCase {
 
     /**
-     * @since x.x
+     * @since 4.4.13
      *
      * @dataProvider accepted_payment_types_provider
      *
@@ -27,7 +27,7 @@ class AWPCP_PaymentsAPIAcceptedPaymentTypesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.13
      *
      * @return array
      */
@@ -44,7 +44,7 @@ class AWPCP_PaymentsAPIAcceptedPaymentTypesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.13
      */
     public function test_credits_item_is_refused_while_credit_system_is_off() {
         $this->set_options( 1, 0, 'both' );
@@ -59,7 +59,7 @@ class AWPCP_PaymentsAPIAcceptedPaymentTypesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.13
      *
      * @param int    $freepay               Charge Listing Fee setting.
      * @param int    $credit_system         Enable Credit System setting.
@@ -80,7 +80,7 @@ class AWPCP_PaymentsAPIAcceptedPaymentTypesTest extends AWPCP_UnitTestCase {
     }
 
     /**
-     * @since x.x
+     * @since 4.4.13
      *
      * @return AWPCP_PaymentsAPI
      */
