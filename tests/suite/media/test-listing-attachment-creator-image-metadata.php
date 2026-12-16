@@ -11,7 +11,7 @@ use Brain\Monkey\Functions;
 class AWPCP_Listing_Attachment_Creator_Image_Metadata_Test extends AWPCP_UnitTestCase {
 
     /**
-     * @since x.x
+     * @since 4.4.13
      */
     public function test_discard_image_text_metadata_blanks_title_caption_and_alt() {
         $meta = array(
@@ -32,14 +32,14 @@ class AWPCP_Listing_Attachment_Creator_Image_Metadata_Test extends AWPCP_UnitTes
     }
 
     /**
-     * @since x.x
+     * @since 4.4.13
      */
     public function test_discard_image_text_metadata_returns_non_array_unchanged() {
         $this->assertFalse( AWPCP_Listing_Attachment_Creator::discard_image_text_metadata( false ) );
     }
 
     /**
-     * @since x.x
+     * @since 4.4.13
      */
     public function test_create_attachment_discards_image_text_metadata_only_during_sideload() {
         $callback       = array( AWPCP_Listing_Attachment_Creator::class, 'discard_image_text_metadata' );

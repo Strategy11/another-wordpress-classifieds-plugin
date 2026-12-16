@@ -57,7 +57,7 @@ class AWPCP_Listing_Attachment_Creator {
     /**
      * Keep text from uploaded image metadata out of the attachment's title, content and alt text.
      *
-     * @since x.x
+     * @since 4.4.13
      *
      * @param array $meta Image metadata read by core.
      *
