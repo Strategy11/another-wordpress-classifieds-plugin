@@ -522,7 +522,7 @@ class AWPCP {
         $post_type = $query->get('post_type');
         $post      = get_post( $post_id );
         // get our post instead and return it as the result...
-        if ( ! empty( $post ) && $post_type === AWPCP_LISTING_POST_TYPE && $post->post_status === 'pending' ) {
+        if ( ! empty( $post ) && $post_type === AWPCP_LISTING_POST_TYPE && $post->post_type === AWPCP_LISTING_POST_TYPE && $post->post_status === 'pending' ) {
             $query->posts      = array($post);
             $query->post       = $post;
             $query->post_count = 1;
