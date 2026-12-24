@@ -137,7 +137,7 @@ class AWPCP_SaveListingInformationAjaxHandler extends AWPCP_AjaxHandler {
      * @throws AWPCP_Exception  If a transaction cannot be found.
      */
     private function save_new_listing_information( $listing ) {
-        $transaction = $this->listings_transactions->get_current_transaction();
+        $transaction = $this->listings_transactions->get_current_transaction_for_listing( $listing );
 
         if ( is_null( $transaction ) ) {
             $message = __( 'There is no payment transaction associated with this request. Aborting.', 'another-wordpress-classifieds-plugin' );
@@ -231,6 +231,7 @@ class AWPCP_SaveListingInformationAjaxHandler extends AWPCP_AjaxHandler {
 
     /**
      * @since 4.0.0
+     * @throws AWPCP_Exception  If the transaction or the listing can't be updated.
      */
     private function save_information_for_new_listing_pending_payment( $listing, $transaction ) {
         $posted_data = $this->posted_data->get_posted_data_for_listing_pending_payment( $listing );
@@ -244,9 +245,18 @@ class AWPCP_SaveListingInformationAjaxHandler extends AWPCP_AjaxHandler {
             return $this->multiple_errors_response( $errors );
         }
 
-        $this->listings_transactions->prepare_transaction_for_checkout( $transaction, $posted_data );
-        $this->save_listing_information( $listing, $posted_data['post_data'] );
-        $this->listings_logic->update_listing_payment_term( $listing, $posted_data['payment_term'] );
+        $previous_transaction = clone $transaction;
+
+        try {
+            $this->listings_transactions->prepare_transaction_for_checkout( $transaction, $posted_data );
+            $this->save_listing_information( $listing, $posted_data['post_data'] );
+            $this->listings_logic->update_listing_payment_term( $listing, $posted_data['payment_term'] );
+        } catch ( AWPCP_Exception $e ) {
+            // The listing and its transaction must always have the same payment term.
+            $previous_transaction->save();
+
+            throw $e;
+        }
 
         // TODO: Redirect to checkout page.
         return $this->redirect_to_checkout_page( $listing, $transaction, $posted_data );

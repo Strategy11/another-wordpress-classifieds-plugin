@@ -77,6 +77,12 @@ class AWPCP_ListingPostedData {
         $payment_term = $this->payments->get_payment_term( $payment_term_id, $payment_term_type );
 
         $posted_data = $this->get_common_posted_data( $listing );
+
+        // The stored end date may come from a previously selected payment term.
+        if ( ! $this->authorization->is_current_user_allowed_to_edit_listing_end_date( $listing ) ) {
+            $posted_data['post_data']['metadata']['_awpcp_end_date'] = '';
+        }
+
         $posted_data = $this->update_posted_data_for_payment_term( $posted_data, $listing, $payment_term );
 
         $posted_data['categories']   = $categories;
