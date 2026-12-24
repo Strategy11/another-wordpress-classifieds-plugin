@@ -90,7 +90,7 @@ class AWPCP_UpdateListingOrderAjaxHandler extends AWPCP_AjaxHandler {
             throw new AWPCP_Exception( esc_html__( 'The payment information for the specified ad cannot be modified at this time.', 'another-wordpress-classifieds-plugin' ) );
         }
 
-        $transaction = $this->listings_transactions->get_current_transaction();
+        $transaction = $this->listings_transactions->get_current_transaction_for_listing( $listing );
 
         if ( is_null( $transaction ) ) {
             throw new AWPCP_Exception( esc_html__( "The specified transaction doesn't exist.", 'another-wordpress-classifieds-plugin' ) );
@@ -105,9 +105,21 @@ class AWPCP_UpdateListingOrderAjaxHandler extends AWPCP_AjaxHandler {
             throw new AWPCP_Exception( wp_kses_post( array_shift( $errors ) ) );
         }
 
-        $this->listings_logic->update_listing( $listing, $post_data );
-        $this->listings_transactions->prepare_transaction_for_checkout( $transaction, $posted_data );
-        $this->listings_logic->update_listing_payment_term( $listing, $posted_data['payment_term'] );
+        // Forces update_listing_payment_term() to calculate the end date from the new payment term.
+        $post_data['metadata']['_awpcp_end_date'] = '';
+
+        $previous_transaction = clone $transaction;
+
+        try {
+            $this->listings_transactions->prepare_transaction_for_checkout( $transaction, $posted_data );
+            $this->listings_logic->update_listing( $listing, $post_data );
+            $this->listings_logic->update_listing_payment_term( $listing, $posted_data['payment_term'] );
+        } catch ( AWPCP_Exception $e ) {
+            // The listing and its transaction must always have the same payment term.
+            $previous_transaction->save();
+
+            throw $e;
+        }
 
         $response = [
             'transaction' => $transaction->id,
