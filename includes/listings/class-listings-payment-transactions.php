@@ -25,6 +25,19 @@ class AWPCP_ListingsPaymentTransactions {
     }
 
     /**
+     * Attempts to load the transaction with ID equal to the
+     * value of a transaction_id $_REQUEST parameter.
+     *
+     * @since 4.0.0
+     * @deprecated x.x Use get_current_transaction_for_listing() instead.
+     */
+    public function get_current_transaction() {
+        _deprecated_function( __METHOD__, '4.4.14', 'AWPCP_ListingsPaymentTransactions::get_current_transaction_for_listing()' );
+
+        return $this->payments->get_transaction();
+    }
+
+    /**
      * Loads the transaction specified in the request, if it was created to place the given listing.
      *
      * @since x.x
