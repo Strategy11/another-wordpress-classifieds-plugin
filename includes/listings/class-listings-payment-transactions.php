@@ -29,15 +29,41 @@ class AWPCP_ListingsPaymentTransactions {
      * value of a transaction_id $_REQUEST parameter.
      *
      * @since 4.0.0
+     * @deprecated x.x Use get_current_transaction_for_listing() instead.
      */
     public function get_current_transaction() {
+        _deprecated_function( __METHOD__, '4.4.14', 'AWPCP_ListingsPaymentTransactions::get_current_transaction_for_listing()' );
+
         return $this->payments->get_transaction();
     }
 
     /**
+     * Loads the transaction specified in the request, if it was created to place the given listing.
+     *
+     * @since x.x
+     *
+     * @param WP_Post $listing The listing being submitted.
+     *
+     * @return AWPCP_Payment_Transaction|null
+     */
+    public function get_current_transaction_for_listing( $listing ) {
+        $transaction = $this->payments->get_transaction();
+
+        if ( is_null( $transaction ) || 'place-ad' !== $transaction->get( 'context' ) ) {
+            return null;
+        }
+
+        if ( absint( $transaction->get( 'ad-id' ) ) !== absint( $listing->ID ) ) {
+            return null;
+        }
+
+        return $transaction;
+    }
+
+    /**
      * @since 4.0.0
-     * @throws AWPCP_Exception  When an error occurs trying to change the transaction
-     *                          status to Checkout.
+     * @throws AWPCP_Exception  When the payment term can't be added to the transaction
+     *                          or an error occurs trying to change its status to Checkout.
      */
     public function prepare_transaction_for_checkout( $transaction, $data ) {
         $categories   = $data['categories'];
@@ -54,9 +80,12 @@ class AWPCP_ListingsPaymentTransactions {
         $transaction->set( 'payment-term-payment-type', $payment_type );
 
         $transaction->remove_all_items();
-        $transaction->reset_payment_status();
 
         $this->payments->set_transaction_item_from_payment_term( $transaction, $payment_term, $payment_type );
+
+        if ( ! $transaction->get_items() ) {
+            throw new AWPCP_Exception( esc_html__( "The selected payment term or payment type can't be used to place this ad.", 'another-wordpress-classifieds-plugin' ) );
+        }
 
         // Process transaction to grab Credit Plan information.
         $this->payments->set_transaction_credit_plan( $transaction );

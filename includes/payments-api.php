@@ -132,10 +132,13 @@ class AWPCP_PaymentsAPI {
 
         $credit_plan = $this->get_transaction_credit_plan( $transaction );
 
-        if ( ! is_null( $credit_plan ) ) {
-            $balance = $this->get_account_balance( $transaction->user_id );
-            $this->set_account_balance( $transaction->user_id, $balance + $credit_plan->credits );
+        // A credit plan can still be added to the order later.
+        if ( is_null( $credit_plan ) ) {
+            return;
         }
+
+        $balance = $this->get_account_balance( $transaction->user_id );
+        $this->set_account_balance( $transaction->user_id, $balance + $credit_plan->credits );
 
         $transaction->set( 'credits-purchase-processed', true );
     }

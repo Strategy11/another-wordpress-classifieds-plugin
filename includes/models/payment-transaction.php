@@ -542,6 +542,10 @@ class AWPCP_Payment_Transaction {
 
     public function remove_all_items() {
         $this->items = array();
+
+        // The credit plan and payment status belong to the items that were removed.
+        unset( $this->data['credit-plan'] );
+        $this->reset_payment_status();
     }
 
     public function get_item($index) {
