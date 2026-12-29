@@ -29,7 +29,26 @@ class AWPCP_NeutralizeListingContentShortcodesTest extends AWPCP_UnitTestCase {
     }
 
     public function test_escaped_shortcode_leftover_gets_entity_brackets() {
-        $this->assertSame( 'a &#91;gallery&#93; b', awpcp_neutralize_listing_content_shortcodes( 'a [[gallery]] b' ) );
+        $this->assertSame( 'a &#x5B;gallery] b', awpcp_neutralize_listing_content_shortcodes( 'a [[gallery]] b' ) );
+    }
+
+    /**
+     * @dataProvider hidden_shortcode_provider
+     */
+    public function test_hidden_shortcodes_are_neutralized( $content, $expected ) {
+        $this->assertSame( $expected, awpcp_neutralize_listing_content_shortcodes( $content ) );
+    }
+
+    public function hidden_shortcode_provider() {
+        return [
+            'encoded brackets'          => [ 'a &#91;gallery&#93; b', 'a &#x5B;gallery&#x5D; b' ],
+            'zero-padded entities'      => [ 'a &#091;gallery&#093; b', 'a &#x5B;gallery&#x5D; b' ],
+            'entity without semicolon'  => [ 'a &#91gallery]', 'a &#x5B;gallery]' ],
+            'unclosed shortcode'        => [ 'a [gallery ids=1', 'a &#x5B;gallery ids=1' ],
+            'entity split by a tag'     => [ 'a &#0[gallery]91;gallery&#0[gallery]93; b', 'a &#x5B;gallery&#x5D; b' ],
+            'unknown tag'               => [ 'a [gallery-two] [L] b', 'a [gallery-two] [L] b' ],
+            'entities for other glyphs' => [ '&#910; &#913; &#930;', '&#910; &#913; &#930;' ],
+        ];
     }
 
     public function test_inline_script_brackets_are_kept() {

@@ -91,12 +91,12 @@ function awpcp_string_with_names( $names ) {
  * @return string
  */
 function awpcp_strip_shortcodes( $text ) {
-    $text = (string) $text;
+    $text = awpcp_decode_brackets( $text );
 
     // Each pass removes one level of [[escaping]]. Cap the passes so deeply nested input can't tie up the worker.
     for ( $i = 0; $i < 5; $i++ ) {
         $previous = $text;
-        $text     = strip_shortcodes( $text );
+        $text     = awpcp_decode_brackets( strip_shortcodes( $text ) );
 
         if ( $text === $previous || false === strpos( $text, '[' ) ) {
             return $text;
@@ -105,6 +105,27 @@ function awpcp_strip_shortcodes( $text ) {
 
     // Still nested after the cap: neutralize what is left in one linear pass so it can't run.
     return awpcp_neutralize_listing_content_shortcodes( $text );
+}
+
+/**
+ * Turns HTML entities for square brackets into the characters they represent.
+ *
+ * @since x.x
+ *
+ * @param string $text Text that may contain bracket entities.
+ *
+ * @return string
+ */
+function awpcp_decode_brackets( $text ) {
+    // The lookaheads keep entities for other characters, such as &#910; or &#x5D0;, as they are.
+    return preg_replace(
+        array(
+            '/&(?:#0*91(?:;|(?!\d))|#x0*5b(?:;|(?![\da-f]))|lsqb;|lbrack;)/i',
+            '/&(?:#0*93(?:;|(?!\d))|#x0*5d(?:;|(?![\da-f]))|rsqb;|rbrack;)/i',
+        ),
+        array( '[', ']' ),
+        (string) $text
+    );
 }
 
 function awpcp_get_digits_from_string( $string ) {

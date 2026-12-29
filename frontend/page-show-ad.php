@@ -90,7 +90,7 @@ class AWPCP_Show_Ad_Page {
         }
 
         return $this->listings_content_renderer->render(
-            $post->post_content,
+            awpcp_neutralize_listing_content_shortcodes( $post->post_content ),
             $post
         );
     }

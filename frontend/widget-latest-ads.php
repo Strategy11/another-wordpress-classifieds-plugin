@@ -134,7 +134,7 @@ class AWPCP_LatestAdsWidget extends WP_Widget {
         $item_title    = sprintf(
             '<a href="%s">%s</a>',
             $item_url,
-            esc_html( stripslashes( $listing_title ) )
+            awpcp_neutralize_shortcodes( esc_html( stripslashes( $listing_title ) ) )
         );
 
         $html_title   = '';
@@ -177,7 +177,7 @@ class AWPCP_LatestAdsWidget extends WP_Widget {
 
         $image_url     = '';
         $html_image    = '';
-        $listing_title = esc_attr( $this->listing_renderer->get_listing_title( $item ) );
+        $listing_title = awpcp_neutralize_shortcodes( esc_attr( $this->listing_renderer->get_listing_title( $item ) ) );
         $listing_url   = esc_url( $this->listing_renderer->get_view_listing_url( $item ) );
 
         if ( ! is_null( $image ) && $show_images ) {

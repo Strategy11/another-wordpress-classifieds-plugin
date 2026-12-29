@@ -35,12 +35,23 @@ class AWPCP_StripShortcodesFunctionsTest extends AWPCP_UnitTestCase {
             'escaped once'             => [ '[[gallery]]', '' ],
             'escaped twice'            => [ '[[[gallery]]]', '' ],
             'mixed escaped shortcodes' => [ 'a [[gallery]] b [[[embed]]] c', 'a  b  c' ],
+            'decimal entities'         => [ 'a &#91;gallery&#093; b', 'a  b' ],
+            'hexadecimal entities'     => [ 'a &#x5b;gallery&#X005D; b', 'a  b' ],
+            'named entities'           => [ 'a &lsqb;gallery&rbrack; b', 'a  b' ],
+            'entity split by a tag'    => [ 'a &#[embed]91;gallery&#[embed]93; b', 'a  b' ],
+            'mixed brackets'           => [ 'a [&#91;gallery]&#93; b', 'a  b' ],
             'with attributes'          => [ '[[gallery ids="1,2"]]', '' ],
         ];
     }
 
     public function test_strip_shortcodes_keeps_ordinary_brackets() {
         $content = 'plain [brackets] and [[not-a-tag]] text';
+
+        $this->assertSame( $content, awpcp_strip_shortcodes( $content ) );
+    }
+
+    public function test_strip_shortcodes_keeps_entities_for_other_characters() {
+        $content = '&#910; &#930; &#x5D0; &#x5B0; &amp;';
 
         $this->assertSame( $content, awpcp_strip_shortcodes( $content ) );
     }
@@ -53,7 +64,7 @@ class AWPCP_StripShortcodesFunctionsTest extends AWPCP_UnitTestCase {
         $result = awpcp_strip_shortcodes( $content );
 
         $this->assertLessThan( 1, microtime( true ) - $start );
-        $this->assertStringContainsString( '&#91;gallery&#93;', $result );
+        $this->assertStringContainsString( '&#x5B;gallery', $result );
         $this->assertSame( 0, preg_match( '/' . get_shortcode_regex() . '/', $result ) );
     }
 }
