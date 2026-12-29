@@ -313,7 +313,25 @@ function awpcp_replace_placeholders( $placeholders, $listing, $content, $context
  * @return string
  */
 function awpcp_neutralize_shortcodes( $text ) {
-    return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $text );
+    return str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), awpcp_neutralize_encoded_brackets( $text ) );
+}
+
+/**
+ * Rewrites decimal bracket entities as hexadecimal ones, which can't turn back into live brackets.
+ *
+ * @since x.x
+ *
+ * @param string $text Text that may contain bracket entities.
+ *
+ * @return string
+ */
+function awpcp_neutralize_encoded_brackets( $text ) {
+    // Core's do_shortcode() turns &#91; back into [ in the output of other shortcodes, and wp_kses() rewrites &#091; as &#91;.
+    return preg_replace(
+        array( '/&#0*91(?:;|(?!\d))/', '/&#0*93(?:;|(?!\d))/' ),
+        array( '&#x5B;', '&#x5D;' ),
+        (string) $text
+    );
 }
 
 /**
@@ -337,8 +355,8 @@ function awpcp_listing_content_shortcodes_enabled() {
 /**
  * Prepares raw listing content for `the_content` so user-submitted shortcodes
  * can't run: registered shortcodes are removed, and the ones left over from an
- * escaped [[tag]] get their brackets turned into HTML entities. Other brackets,
- * for example in inline scripts, are kept as they are.
+ * escaped [[tag]] or never closed get their opening bracket turned into an HTML
+ * entity. Other brackets, for example in inline scripts, are kept as they are.
  *
  * @since 4.4.12
  *
@@ -353,13 +371,17 @@ function awpcp_neutralize_listing_content_shortcodes( $content ) {
         return $content;
     }
 
-    $content = strip_shortcodes( (string) $content );
+    // Removing a shortcode can join the two halves of a bracket entity, so entities are rewritten afterwards.
+    $content = awpcp_neutralize_encoded_brackets( strip_shortcodes( (string) $content ) );
 
     if ( empty( $shortcode_tags ) || false === strpos( $content, '[' ) ) {
         return $content;
     }
 
-    return preg_replace_callback( '/' . get_shortcode_regex() . '/', 'awpcp_neutralize_shortcode_match', $content );
+    $tags    = array_map( 'preg_quote', array_keys( $shortcode_tags ), array_fill( 0, count( $shortcode_tags ), '/' ) );
+    $pattern = '/\[(?=(?:' . implode( '|', $tags ) . ')(?![\w-]))/';
+
+    return preg_replace_callback( $pattern, 'awpcp_neutralize_shortcode_match', $content );
 }
 
 /**
@@ -477,18 +499,25 @@ function awpcp_do_placeholder_categories( $listing, $placeholder ) {
 /**
  * @since 3.0
  */
-function awpcp_do_placeholder_details( $ad, $placeholder ) {
+function awpcp_do_placeholder_details( $ad, $placeholder, $context = 'listings' ) {
     static $replacements = array();
 
     if ( awpcp()->container['ListingRenderer']->current_user_needs_password( $ad ) ) {
         return '';
     }
 
-    if ( isset( $replacements[ $ad->ID ] ) ) {
-        return $replacements[ $ad->ID ][ $placeholder ];
+    if ( isset( $replacements[ $ad->ID ][ $context ] ) ) {
+        return $replacements[ $ad->ID ][ $context ][ $placeholder ];
     }
 
-    $placeholders['addetails'] = apply_filters( 'awpcp-ad-details', stripslashes_deep( $ad->post_content ) );
+    $details = stripslashes( $ad->post_content );
+
+    // Single views receive content that was already neutralized, but removing slashes can reveal new shortcodes.
+    if ( 'single' !== $context || $details !== $ad->post_content ) {
+        $details = awpcp_neutralize_listing_content_shortcodes( $details );
+    }
+
+    $placeholders['addetails'] = apply_filters( 'awpcp-ad-details', $details );
 
     if ( get_awpcp_option( 'hyperlinkurlsinadtext' ) ) {
         $placeholders['addetails'] = make_clickable( $placeholders['addetails'] );
@@ -501,9 +530,9 @@ function awpcp_do_placeholder_details( $ad, $placeholder ) {
     $placeholders['addetails'] = wpautop( $placeholders['addetails'] );
     $placeholders['details']   = $placeholders['addetails'];
 
-    $replacements[ $ad->ID ] = $placeholders;
+    $replacements[ $ad->ID ][ $context ] = $placeholders;
 
-    return $replacements[ $ad->ID ][ $placeholder ];
+    return $placeholders[ $placeholder ];
 }
 
 /**
@@ -527,7 +556,8 @@ function awpcp_do_placeholder_excerpt( $ad, $placeholder ) {
         $replacements['excerpt']          = wp_trim_words( $details, $word_count );
     }
 
-    return $replacements[ $placeholder ];
+    // Removing slashes and tags or cutting words can leave a live shortcode, so this has to run last.
+    return awpcp_neutralize_listing_content_shortcodes( $replacements[ $placeholder ] );
 }
 
 /**

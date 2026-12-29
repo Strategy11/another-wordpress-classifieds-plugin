@@ -42,7 +42,7 @@ class AWPCP_PlaceholderShortcodesTest extends AWPCP_UnitTestCase {
 
         $output = awpcp_do_placeholders( $listing, '$' . $placeholder, 'single' );
 
-        $this->assertStringContainsString( '&#91;gallery&#93;', $output );
+        $this->assertStringContainsString( '&#x5B;gallery&#x5D;', $output );
         $this->assertStringNotContainsString( '[', $output );
     }
 
